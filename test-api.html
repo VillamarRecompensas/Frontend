@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API Test</title>
+</head>
+<body>
+    <h1>Test API Connection</h1>
+    <button onclick="testRegister()">Test Register</button>
+    <div id="result"></div>
+
+    <script>
+        async function testRegister() {
+            const testData = {
+                username: "testuser" + Date.now(),
+                firstName: "Test",
+                lastName: "User", 
+                email: "test" + Date.now() + "@example.com",
+                password: "testpass123"
+            };
+
+            console.log('Testing with data:', testData);
+
+            try {
+                const response = await fetch('http://localhost:5000/api/auth/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(testData)
+                });
+
+                console.log('Response status:', response.status);
+                console.log('Response headers:', [...response.headers.entries()]);
+
+                if (response.ok) {
+                    const data = await response.json();
+                    console.log('Success:', data);
+                    document.getElementById('result').innerHTML = 
+                        `<pre style="color: green;">SUCCESS:\n${JSON.stringify(data, null, 2)}</pre>`;
+                } else {
+                    const errorData = await response.text();
+                    console.log('Error response:', errorData);
+                    document.getElementById('result').innerHTML = 
+                        `<pre style="color: red;">ERROR (${response.status}):\n${errorData}</pre>`;
+                }
+            } catch (error) {
+                console.error('Network error:', error);
+                document.getElementById('result').innerHTML = 
+                    `<pre style="color: red;">NETWORK ERROR:\n${error.message}\n${error.stack}</pre>`;
+            }
+        }
+    </script>
+</body>
+</html>

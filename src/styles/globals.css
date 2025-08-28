@@ -1,0 +1,66 @@
+@import './variables.css';
+@import './animations.css';
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-primary);
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  width: 100%;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.main-content {
+  flex: 1;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-lg);
+}
+
+/* Responsive padding para evitar que el header tape el contenido */
+@media (max-width: 768px) {
+  .main-content > div {
+    padding-top: 85px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-content > div {
+    padding-top: 80px !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .main-content > div {
+    padding-top: 75px !important;
+  }
+}

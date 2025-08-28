@@ -1,0 +1,361 @@
+.dashboard {
+  min-height: 100vh;
+  background: #f8f9fa;
+  padding: 2rem 0;
+}
+
+.dashboard-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.dashboard-content {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+/* User Info Section */
+.user-info-section {
+  background: white;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.logo-container {
+  margin-bottom: 2rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo-icon {
+  width: 60px;
+  height: 60px;
+}
+
+.logo-svg {
+  width: 100%;
+  height: 100%;
+  color: #9bb5c4;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-main {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #9bb5c4;
+  letter-spacing: 1px;
+  line-height: 1.2;
+}
+
+.welcome-section {
+  padding-left: 0;
+}
+
+.welcome-message {
+  font-size: 1.2rem;
+  color: #6c757d;
+  margin: 0 0 0.5rem 0;
+  font-weight: 400;
+}
+
+.user-name {
+  font-size: 3rem;
+  color: #5a6c7a;
+  margin: 0 0 1rem 0;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.divider {
+  height: 1px;
+  background: #dee2e6;
+  margin: 1.5rem 0;
+  border-radius: 1px;
+  width: 100%;
+}
+
+.points-section {
+  margin: 1.5rem 0;
+}
+
+.points-label {
+  font-size: 2rem;
+  color: #6c7b7f;
+  font-weight: 400;
+}
+
+.user-contact {
+  margin: 1.5rem 0 2rem 0;
+}
+
+.contact-item {
+  color: #6c757d;
+  margin: 0.3rem 0;
+  font-size: 0.95rem;
+}
+
+.edit-profile-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #5a6c7a;
+  color: white;
+  padding: 0.8rem 1.5rem;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.edit-profile-btn:hover {
+  background: #4a5a68;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(90, 108, 122, 0.3);
+}
+
+.edit-icon {
+  font-size: 0.8rem;
+}
+
+/* Services Section */
+.services-section {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.services-title {
+  font-size: 2.5rem;
+  color: #2c3e50;
+  margin: 0 0 1.5rem 0;
+  font-weight: 800;
+  text-align: center;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.service-card {
+  background: #5a6c7a;
+  color: white;
+  padding: 1.5rem 1rem;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100px;
+  position: relative;
+  border: none;
+}
+
+.service-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(90, 108, 122, 0.3);
+}
+
+.service-card.outlined {
+  background: white;
+  color: #5a6c7a;
+  border: 2px solid #dee2e6;
+}
+
+.service-card.outlined:hover {
+  background: #f8f9fa;
+  border-color: #5a6c7a;
+}
+
+.service-card.premium {
+  background: white;
+  color: #5a6c7a;
+  border: 1px solid #dee2e6;
+}
+
+.service-card.premium:hover {
+  background: #f8f9fa;
+}
+
+.premium-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #28a745;
+  color: white;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.service-card.coming-soon {
+  background: white;
+  color: #6c757d;
+  border: 2px solid #e9ecef;
+}
+
+.service-card.coming-soon:hover {
+  background: #f8f9fa;
+  transform: none;
+  box-shadow: none;
+}
+
+.service-icon {
+  font-size: 2rem;
+  margin-bottom: 0.8rem;
+}
+
+.service-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin: 0;
+  text-align: center;
+  line-height: 1.2;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .dashboard-content {
+    gap: 3rem;
+  }
+  
+  .services-title {
+    font-size: 2.2rem;
+  }
+  
+  .user-name {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .dashboard-content {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  
+  .services-title {
+    text-align: center;
+    font-size: 2rem;
+  }
+  
+  .services-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-container {
+    padding: 0 1rem;
+  }
+  
+  .dashboard-content {
+    gap: 2rem;
+  }
+  
+  .user-name {
+    font-size: 2rem;
+  }
+  
+  .services-title {
+    font-size: 1.8rem;
+  }
+  
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.8rem;
+  }
+  
+  .service-card {
+    padding: 1.2rem 0.8rem;
+    min-height: 90px;
+  }
+  
+  .service-icon {
+    font-size: 2rem;
+  }
+  
+  .logo-icon {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .logo-main {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard {
+    padding: 1rem 0;
+  }
+  
+  .welcome-message {
+    font-size: 1rem;
+  }
+  
+  .user-name {
+    font-size: 1.8rem;
+  }
+  
+  .points-label {
+    font-size: 1.5rem;
+  }
+  
+  .services-title {
+    font-size: 1.6rem;
+  }
+  
+  .services-grid {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  
+  .service-card {
+    padding: 1rem;
+    min-height: 80px;
+  }
+  
+  .service-icon {
+    font-size: 1.6rem;
+  }
+  
+  .service-title {
+    font-size: 0.75rem;
+  }
+  
+  .logo-icon {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .logo-main {
+    font-size: 0.9rem;
+  }
+}

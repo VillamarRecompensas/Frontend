@@ -1,0 +1,50 @@
+:root {
+  /* Colores basados en el diseño */
+  --color-primary: #d4af37;
+  --color-secondary: #4a5568; /* Color del header y textos principales */
+  --color-accent: #e74c3c;
+  --color-bg: #ffffff;
+  --color-bg-alt: #f7fafc;
+  --color-text: #2d3748;
+  --color-text-light: #718096;
+  --color-border: #e2e8f0;
+
+  /* Colores específicos del diseño */
+  --color-teal: #2c5282; /* Para botones activos */
+  --color-gray-light: #f7fafc;
+  --color-gray-medium: #a0aec0;
+  --color-overlay: rgba(255, 255, 255, 0.15);
+
+  /* Fuentes */
+  --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-secondary: 'Playfair Display', serif;
+
+  /* Espaciado */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 3rem;
+  --spacing-xxl: 4rem;
+
+  /* Breakpoints */
+  --mobile: 768px;
+  --tablet: 1024px;
+  --desktop: 1200px;
+
+  /* Sombras */
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.15);
+  --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.2);
+  --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.1);
+
+  /* Transiciones */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+  --transition-slow: 0.5s ease;
+
+  /* Efectos de desenfoque */
+  --blur-light: blur(10px);
+  --blur-medium: blur(15px);
+  --blur-heavy: blur(20px);
+}

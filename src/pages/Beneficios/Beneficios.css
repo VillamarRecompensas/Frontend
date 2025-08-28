@@ -1,0 +1,405 @@
+.beneficios-page {
+  padding-top: 80px;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Background Image that changes with scroll */
+.background-image {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: -1;
+  transition: background-image 0.8s ease-in-out;
+}
+
+.background-image::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.2);
+  z-index: 1;
+}
+
+/* Hero Section */
+.hero-beneficios {
+  background: linear-gradient(135deg, rgba(52, 152, 219, 0.8) 0%, rgba(155, 89, 182, 0.8) 100%);
+  color: white;
+  padding: var(--spacing-xl) 0;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-beneficios h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: var(--spacing-md);
+  font-family: var(--font-secondary);
+}
+
+.hero-beneficios p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Beneficios Principales */
+.beneficios-principales {
+  padding: var(--spacing-xl) 0;
+  background: rgba(255, 255, 255, 0.75);
+  position: relative;
+  z-index: 2;
+}
+
+.beneficios-principales h2 {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: var(--spacing-lg);
+  color: var(--color-secondary);
+  font-family: var(--font-secondary);
+}
+
+.beneficios-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: var(--spacing-lg);
+  margin-top: var(--spacing-xl);
+}
+
+.beneficio-card {
+  background: white;
+  padding: var(--spacing-lg);
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.beneficio-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.beneficio-icono {
+  font-size: 4rem;
+  margin-bottom: var(--spacing-md);
+}
+
+.beneficio-card h3 {
+  color: var(--color-secondary);
+  font-size: 1.5rem;
+  margin-bottom: var(--spacing-md);
+  font-family: var(--font-secondary);
+}
+
+.beneficio-card p {
+  color: var(--color-text-light);
+  margin-bottom: var(--spacing-lg);
+  line-height: 1.6;
+}
+
+.beneficio-detalles {
+  list-style: none;
+  padding: 0;
+  text-align: left;
+}
+
+.beneficio-detalles li {
+  padding: var(--spacing-xs);
+  margin-bottom: var(--spacing-xs);
+  background: var(--color-bg);
+  border-radius: 5px;
+  border-left: 4px solid var(--color-primary);
+  color: var(--color-text);
+}
+
+/* Membresías */
+.membresias-section {
+  padding: var(--spacing-xl) 0;
+  background: rgba(255, 255, 255, 0.75);
+  position: relative;
+  z-index: 2;
+}
+
+.membresias-section h2 {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: var(--spacing-md);
+  color: var(--color-secondary);
+  font-family: var(--font-secondary);
+}
+
+.membresias-intro {
+  text-align: center;
+  font-size: 1.1rem;
+  color: var(--color-text-light);
+  margin-bottom: var(--spacing-xl);
+}
+
+.membresias-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--spacing-lg);
+  margin-top: var(--spacing-xl);
+}
+
+.membresia-card {
+  background: white;
+  border-radius: 15px;
+  border-top: 5px solid;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  padding: var(--spacing-lg);
+  text-align: center;
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.membresia-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.membresia-header h3 {
+  font-size: 2rem;
+  margin-bottom: var(--spacing-sm);
+  font-family: var(--font-secondary);
+}
+
+.puntos-rango {
+  font-size: 0.9rem;
+  color: var(--color-text-light);
+  margin-bottom: var(--spacing-lg);
+  background: var(--color-bg);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: 20px;
+  display: inline-block;
+}
+
+.membresia-beneficios {
+  list-style: none;
+  padding: 0;
+  text-align: left;
+}
+
+.membresia-beneficios li {
+  padding: var(--spacing-sm);
+  margin-bottom: var(--spacing-xs);
+  background: var(--color-bg);
+  border-radius: 8px;
+  position: relative;
+  padding-left: var(--spacing-lg);
+}
+
+.membresia-beneficios li::before {
+  content: "✓";
+  position: absolute;
+  left: var(--spacing-sm);
+  color: var(--color-primary);
+  font-weight: bold;
+}
+
+/* Ganar Puntos */
+.ganar-puntos-section {
+  padding: var(--spacing-xl) 0;
+  background: rgba(248, 249, 250, 0.75);
+  position: relative;
+  z-index: 2;
+}
+
+.ganar-puntos-section h2 {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: var(--spacing-md);
+  color: var(--color-secondary);
+  font-family: var(--font-secondary);
+}
+
+.ganar-puntos-intro {
+  text-align: center;
+  font-size: 1.1rem;
+  color: var(--color-text-light);
+  margin-bottom: var(--spacing-xl);
+}
+
+.puntos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+}
+
+.puntos-card {
+  background: white;
+  padding: var(--spacing-lg);
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  transition: transform var(--transition-normal);
+}
+
+.puntos-card:hover {
+  transform: translateY(-3px);
+}
+
+.puntos-icono {
+  font-size: 3rem;
+  margin-bottom: var(--spacing-md);
+}
+
+.puntos-card h4 {
+  color: var(--color-secondary);
+  font-size: 1.2rem;
+  margin-bottom: var(--spacing-sm);
+  font-family: var(--font-secondary);
+}
+
+.puntos-card p {
+  color: var(--color-primary);
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+/* Tips Section */
+.puntos-tips {
+  background: white;
+  padding: var(--spacing-lg);
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.puntos-tips h3 {
+  text-align: center;
+  color: var(--color-secondary);
+  font-size: 1.8rem;
+  margin-bottom: var(--spacing-lg);
+  font-family: var(--font-secondary);
+}
+
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.tip {
+  padding: var(--spacing-md);
+  background: var(--color-bg);
+  border-radius: 10px;
+  border-left: 4px solid var(--color-primary);
+}
+
+.tip h4 {
+  color: var(--color-secondary);
+  margin-bottom: var(--spacing-sm);
+  font-family: var(--font-secondary);
+}
+
+.tip p {
+  color: var(--color-text);
+  line-height: 1.5;
+  font-size: 0.95rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .beneficios-page {
+    padding-top: 85px;
+  }
+  
+  .hero-beneficios h1 {
+    font-size: 2.2rem;
+  }
+  
+  .hero-beneficios p {
+    font-size: 1rem;
+  }
+  
+  .beneficios-grid,
+  .membresias-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .beneficios-principales h2,
+  .membresias-section h2,
+  .ganar-puntos-section h2 {
+    font-size: 2rem;
+  }
+  
+  .puntos-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+  
+  .tips-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .beneficios-page {
+    padding-top: 70px;
+  }
+  
+  .beneficio-card,
+  .membresia-card {
+    padding: var(--spacing-md);
+  }
+  
+  .hero-beneficios h1 {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .beneficios-page {
+    padding-top: 60px;
+  }
+  
+  .hero-beneficios h1 {
+    font-size: 1.6rem;
+  }
+  
+  .hero-beneficios p {
+    font-size: 0.95rem;
+  }
+  
+  .beneficios-principales h2,
+  .membresias-section h2,
+  .ganar-puntos-section h2 {
+    font-size: 1.8rem;
+  }
+  
+  .beneficio-card,
+  .membresia-card {
+    padding: var(--spacing-sm);
+  }
+  
+  .beneficio-card h3,
+  .membresia-header h3 {
+    font-size: 1.2rem;
+  }
+  
+  .puntos-card {
+    padding: var(--spacing-sm);
+  }
+  
+  .puntos-tips {
+    padding: var(--spacing-md);
+  }
+  
+  .puntos-tips h3 {
+    font-size: 1.5rem;
+  }
+  
+  .tip {
+    padding: var(--spacing-sm);
+  }
+}

@@ -1,0 +1,202 @@
+.error-message {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  padding: 1rem;
+  margin: 1rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  color: #991b1b;
+}
+
+.error-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.error-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+}
+
+.error-text {
+  flex: 1;
+}
+
+.error-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem 0;
+  color: #7f1d1d;
+}
+
+.error-description {
+  font-size: 0.9rem;
+  margin: 0;
+  line-height: 1.4;
+  color: #991b1b;
+}
+
+.error-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 0.5rem;
+  border-top: 1px solid #fecaca;
+}
+
+.retry-button {
+  background-color: #dc2626;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.retry-button:hover {
+  background-color: #b91c1c;
+}
+
+.retry-button:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px #f87171;
+}
+
+/* Variantes por tipo */
+.error-message.network {
+  background-color: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1e40af;
+}
+
+.error-message.network .error-title {
+  color: #1e3a8a;
+}
+
+.error-message.network .error-description {
+  color: #1e40af;
+}
+
+.error-message.network .error-actions {
+  border-top-color: #bfdbfe;
+}
+
+.error-message.network .retry-button {
+  background-color: #2563eb;
+}
+
+.error-message.network .retry-button:hover {
+  background-color: #1d4ed8;
+}
+
+.error-message.auth {
+  background-color: #fefce8;
+  border-color: #fde047;
+  color: #a16207;
+}
+
+.error-message.auth .error-title {
+  color: #92400e;
+}
+
+.error-message.auth .error-description {
+  color: #a16207;
+}
+
+.error-message.auth .error-actions {
+  border-top-color: #fde047;
+}
+
+.error-message.auth .retry-button {
+  background-color: #d97706;
+}
+
+.error-message.auth .retry-button:hover {
+  background-color: #b45309;
+}
+
+.error-message.server {
+  background-color: #f3f4f6;
+  border-color: #d1d5db;
+  color: #374151;
+}
+
+.error-message.server .error-title {
+  color: #1f2937;
+}
+
+.error-message.server .error-description {
+  color: #374151;
+}
+
+.error-message.server .error-actions {
+  border-top-color: #d1d5db;
+}
+
+.error-message.server .retry-button {
+  background-color: #6b7280;
+}
+
+.error-message.server .retry-button:hover {
+  background-color: #4b5563;
+}
+
+.error-message.notfound {
+  background-color: #f8fafc;
+  border-color: #cbd5e1;
+  color: #475569;
+}
+
+.error-message.notfound .error-title {
+  color: #334155;
+}
+
+.error-message.notfound .error-description {
+  color: #475569;
+}
+
+.error-message.notfound .error-actions {
+  border-top-color: #cbd5e1;
+}
+
+.error-message.notfound .retry-button {
+  background-color: #64748b;
+}
+
+.error-message.notfound .retry-button:hover {
+  background-color: #475569;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .error-message {
+    padding: 0.75rem;
+  }
+  
+  .error-content {
+    gap: 0.5rem;
+  }
+  
+  .error-icon {
+    font-size: 1.25rem;
+  }
+  
+  .error-title {
+    font-size: 0.9rem;
+  }
+  
+  .error-description {
+    font-size: 0.8rem;
+  }
+  
+  .retry-button {
+    font-size: 0.8rem;
+    padding: 0.4rem 0.8rem;
+  }
+}

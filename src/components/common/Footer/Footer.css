@@ -1,0 +1,183 @@
+.footer {
+  background-color: #222;
+  color: white;
+  padding: 0.8rem 0 0.4rem;
+  margin-top: auto;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: flex-start;
+  gap: 1.5rem;
+  margin-bottom: 0.8rem;
+}
+
+.footer-brand {
+  text-align: left;
+}
+
+.brand-title {
+  font-size: 1rem;
+  color: #FFD700;
+  margin-bottom: 0.2rem;
+  font-weight: 700;
+}
+
+.brand-subtitle {
+  font-size: 0.8rem;
+  color: #ccc;
+  margin-bottom: 0.4rem;
+  font-weight: 500;
+}
+
+.brand-logo {
+  margin-bottom: 0.4rem;
+}
+
+.footer-logo {
+  height: 35px;
+  width: auto;
+}
+
+.brand-description {
+  font-style: italic;
+  color: #ddd;
+  font-size: 0.7rem;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.footer-bottom {
+  border-top: 1px solid #444;
+  padding-top: 0.6rem;
+  text-align: center;
+}
+
+.footer-bottom p {
+  color: #ccc;
+  margin: 0;
+  font-size: 0.75rem;
+}
+
+.footer-links-section {
+  text-align: left;
+}
+
+.links-title {
+  font-size: 1rem;
+  color: #FFD700;
+  margin-bottom: 0.4rem;
+  font-weight: 700;
+}
+
+.quick-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.quick-links li {
+  margin-bottom: 0.3rem;
+}
+
+.footer-link {
+  color: #ccc;
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.footer-link:hover {
+  color: white;
+  text-decoration: underline;
+}
+
+.footer-services-section {
+  text-align: left;
+}
+
+.services-title {
+  font-size: 1rem;
+  color: #FFD700;
+  margin-bottom: 0.4rem;
+  font-weight: 700;
+}
+
+.services-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.service-item {
+  color: #ccc;
+  font-size: 0.7rem;
+  font-weight: 400;
+  margin-bottom: 0.2rem;
+  padding-left: 0.6rem;
+  position: relative;
+}
+
+.service-item::before {
+  content: "•";
+  color: #007bff;
+  font-weight: bold;
+  position: absolute;
+  left: 0;
+}
+
+.footer-lontananza-section {
+  text-align: left;
+}
+
+.lontananza-title {
+  font-size: 1rem;
+  color: #FFD700;
+  margin-bottom: 0.4rem;
+  font-weight: 700;
+}
+
+.lontananza-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.lontananza-item {
+  color: #ccc;
+  font-size: 0.7rem;
+  font-weight: 400;
+  margin-bottom: 0.2rem;
+  padding-left: 0.6rem;
+  position: relative;
+}
+
+.lontananza-item::before {
+  content: "•";
+  color: #28a745;
+  font-weight: bold;
+  position: absolute;
+  left: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .footer-content {
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+  
+  .footer-brand,
+  .footer-links-section,
+  .footer-services-section,
+  .footer-lontananza-section {
+    text-align: center;
+  }
+}

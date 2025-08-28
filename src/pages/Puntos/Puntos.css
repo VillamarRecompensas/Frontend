@@ -1,0 +1,590 @@
+.puntos-page {
+  padding-top: 80px;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Background Image que cambia con scroll */
+.background-image {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  z-index: -2;
+  transition: background-image 0.8s ease-in-out;
+}
+
+.background-image::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 1;
+}
+
+/* Hero Section */
+.hero-puntos {
+  position: relative;
+  padding: var(--spacing-xl) 0;
+  text-align: center;
+  color: white;
+  z-index: 1;
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+}
+
+.hero-puntos h1 {
+  font-size: 4rem;
+  font-weight: 700;
+  margin-bottom: var(--spacing-md);
+  font-family: var(--font-secondary);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.hero-puntos p {
+  font-size: 1.3rem;
+  margin-bottom: var(--spacing-xl);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+.puntos-counter {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.15);
+  padding: var(--spacing-lg);
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.counter-number {
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--color-primary);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.counter-label {
+  font-size: 1rem;
+  margin-top: var(--spacing-xs);
+  opacity: 0.9;
+}
+
+/* Sections con fondo semi-transparente */
+.sistema-info,
+.ganar-puntos,
+.canjear-puntos,
+.consejos-section {
+  position: relative;
+  padding: var(--spacing-xl) 0;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(2px);
+  margin: var(--spacing-lg) 0;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.sistema-info h2,
+.ganar-puntos h2,
+.canjear-puntos h2,
+.consejos-section h2 {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: var(--spacing-md);
+  color: var(--color-secondary);
+  font-family: var(--font-secondary);
+  text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.9), 1px 1px 2px rgba(0, 0, 0, 0.3);
+  font-weight: 700;
+}
+
+.section-subtitle {
+  text-align: center;
+  font-size: 1.1rem;
+  color: var(--color-text);
+  margin-bottom: var(--spacing-xl);
+  font-weight: 600;
+  text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.9), 0 0 1px rgba(0, 0, 0, 0.4);
+}
+
+/* Info Grid */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--spacing-lg);
+  margin-top: var(--spacing-xl);
+}
+
+.info-card {
+  background: rgba(255, 255, 255, 0.95);
+  padding: var(--spacing-lg);
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  text-align: center;
+  transition: all var(--transition-normal);
+  cursor: pointer;
+  border: 2px solid transparent;
+  backdrop-filter: blur(10px);
+}
+
+.info-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  border-color: var(--color-primary);
+}
+
+.info-icono {
+  font-size: 3rem;
+  margin-bottom: var(--spacing-md);
+}
+
+.info-card h3 {
+  color: var(--color-secondary);
+  font-size: 1.3rem;
+  margin-bottom: var(--spacing-md);
+  font-family: var(--font-secondary);
+}
+
+.info-card p {
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+/* Actividades Grid */
+.actividades-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.actividad-card {
+  background: rgba(255, 255, 255, 0.95);
+  padding: var(--spacing-lg);
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  text-align: center;
+  transition: all var(--transition-normal);
+  cursor: pointer;
+  border: 2px solid transparent;
+  backdrop-filter: blur(10px);
+}
+
+.actividad-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-primary);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.actividad-icono {
+  font-size: 2.5rem;
+  margin-bottom: var(--spacing-md);
+}
+
+.actividad-card h4 {
+  color: var(--color-secondary);
+  margin-bottom: var(--spacing-md);
+  font-family: var(--font-secondary);
+}
+
+.puntos-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.puntos-cantidad {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.multiplicador {
+  color: var(--color-text-light);
+  font-size: 0.85rem;
+}
+
+/* Canjes Grid */
+.canjes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.canje-card {
+  background: rgba(255, 255, 255, 0.95);
+  padding: var(--spacing-lg);
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  transition: all var(--transition-normal);
+  cursor: pointer;
+  border: 2px solid transparent;
+  backdrop-filter: blur(10px);
+}
+
+.canje-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-secondary);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.canje-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-md);
+}
+
+.canje-header h4 {
+  color: var(--color-secondary);
+  margin: 0;
+  font-family: var(--font-secondary);
+}
+
+.canje-costo {
+  background: var(--color-primary);
+  color: white;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.canje-card p {
+  color: var(--color-text);
+  margin-bottom: var(--spacing-md);
+  line-height: 1.5;
+}
+
+.btn-canjear {
+  width: 100%;
+  background: var(--color-secondary);
+  color: white;
+  border: none;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btn-canjear:hover {
+  background: #1e3a2f;
+  transform: translateY(-2px);
+}
+
+/* Consejos Grid */
+.consejos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.consejo-card {
+  background: rgba(255, 255, 255, 0.95);
+  padding: var(--spacing-lg);
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  transition: all var(--transition-normal);
+  cursor: pointer;
+  border-left: 5px solid var(--color-primary);
+  backdrop-filter: blur(10px);
+}
+
+.consejo-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.consejo-card h4 {
+  color: var(--color-secondary);
+  margin-bottom: var(--spacing-sm);
+  font-family: var(--font-secondary);
+}
+
+.consejo-card p {
+  color: var(--color-text);
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+/* Cupones Section */
+.cupones-section {
+  position: relative;
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(2px);
+  padding: var(--spacing-xl) 0;
+  z-index: 1;
+  margin: var(--spacing-lg) 0;
+  border: 2px solid rgba(255, 215, 0, 0.7);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.cupones-section h2 {
+  text-align: center;
+  color: var(--color-primary);
+  font-size: 2.5rem;
+  margin-bottom: var(--spacing-md);
+  font-family: var(--font-secondary);
+  text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.9), 1px 1px 2px rgba(0, 0, 0, 0.3);
+  font-weight: 700;
+}
+
+.cupones-section p {
+  text-align: center;
+  color: var(--color-text);
+  margin-bottom: var(--spacing-xl);
+  font-weight: 600;
+  text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.9), 0 0 1px rgba(0, 0, 0, 0.4);
+}
+
+.cupones-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.cupon-card {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  border-left: 5px solid;
+  transform: scale(0.95);
+  animation: cuponAppear 0.6s ease-out forwards;
+}
+
+@keyframes cuponAppear {
+  to {
+    transform: scale(1);
+  }
+}
+
+.cupon-header {
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-md);
+  gap: var(--spacing-md);
+}
+
+.cupon-descuento {
+  color: white;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: 25px;
+  font-weight: 700;
+  font-size: 1rem;
+  min-width: 80px;
+  text-align: center;
+}
+
+.cupon-info h4 {
+  color: var(--color-secondary);
+  margin: 0 0 var(--spacing-xs) 0;
+  font-family: var(--font-secondary);
+}
+
+.cupon-codigo {
+  color: var(--color-text-light);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.cupon-codigo strong {
+  color: var(--color-primary);
+  font-family: monospace;
+  font-size: 1rem;
+}
+
+.cupon-requisitos {
+  padding: 0 var(--spacing-md);
+  color: var(--color-text-light);
+  font-size: 0.85rem;
+  margin-bottom: var(--spacing-md);
+}
+
+.btn-usar-cupon {
+  width: 100%;
+  background: var(--color-primary);
+  color: white;
+  border: none;
+  padding: var(--spacing-md);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btn-usar-cupon:hover {
+  background: #b8941f;
+}
+
+/* Progress Indicator */
+.cupones-progress {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: rgba(255, 255, 255, 0.95);
+  padding: var(--spacing-md);
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+}
+
+.cupones-progress p {
+  margin: 0 0 var(--spacing-xs) 0;
+  font-size: 0.9rem;
+  color: var(--color-text);
+}
+
+.progress-bar {
+  width: 150px;
+  height: 8px;
+  background: var(--color-border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+  transition: width 0.3s ease;
+  border-radius: 4px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .puntos-page {
+    padding-top: 85px;
+  }
+  
+  .hero-puntos h1 {
+    font-size: 2.5rem;
+  }
+  
+  .hero-puntos p {
+    font-size: 1.1rem;
+  }
+  
+  .counter-number {
+    font-size: 2.2rem;
+  }
+  
+  .info-grid,
+  .actividades-grid,
+  .canjes-grid,
+  .consejos-grid,
+  .cupones-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .sistema-info h2,
+  .ganar-puntos h2,
+  .canjear-puntos h2,
+  .consejos-section h2,
+  .cupones-section h2 {
+    font-size: 2rem;
+  }
+  
+  .cupones-progress {
+    bottom: 10px;
+    right: 10px;
+    padding: var(--spacing-sm);
+  }
+  
+  .progress-bar {
+    width: 120px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-puntos h1 {
+    font-size: 2rem;
+  }
+  
+  .puntos-counter {
+    padding: var(--spacing-md);
+  }
+  
+  .counter-number {
+    font-size: 1.8rem;
+  }
+  
+  .info-card,
+  .actividad-card,
+  .canje-card,
+  .consejo-card {
+    padding: var(--spacing-md);
+  }
+  
+  .sistema-info,
+  .ganar-puntos,
+  .canjear-puntos,
+  .consejos-section,
+  .cupones-section {
+    margin: var(--spacing-md) 0;
+    padding: var(--spacing-lg) 0;
+  }
+}
+
+@media (max-width: 360px) {
+  .puntos-page {
+    padding-top: 60px;
+  }
+  
+  .hero-puntos h1 {
+    font-size: 1.8rem;
+  }
+  
+  .hero-puntos p {
+    font-size: 1rem;
+  }
+  
+  .puntos-counter {
+    padding: var(--spacing-sm);
+  }
+  
+  .counter-number {
+    font-size: 1.6rem;
+  }
+  
+  .counter-label {
+    font-size: 0.9rem;
+  }
+  
+  .sistema-info h2,
+  .ganar-puntos h2,
+  .canjear-puntos h2,
+  .consejos-section h2,
+  .cupones-section h2 {
+    font-size: 1.8rem;
+  }
+  
+  .info-card,
+  .actividad-card,
+  .canje-card,
+  .consejo-card {
+    padding: var(--spacing-sm);
+  }
+  
+  .cupones-progress {
+    bottom: 5px;
+    right: 5px;
+    padding: 8px;
+  }
+  
+  .progress-bar {
+    width: 100px;
+  }
+  
+  .cupones-progress p {
+    font-size: 0.8rem;
+  }
+}
