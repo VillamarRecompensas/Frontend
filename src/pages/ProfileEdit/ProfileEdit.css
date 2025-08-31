@@ -145,6 +145,67 @@
   transform: none;
 }
 
+/* Password Section Styles */
+.password-section {
+  margin-top: 2rem;
+  border-top: 2px solid #f0f4f8;
+  padding-top: 2rem;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.section-header h3 {
+  color: #2c3e50;
+  font-size: 1.4rem;
+  margin: 0;
+  font-weight: 600;
+}
+
+.toggle-password-btn {
+  background: #5a6c7a;
+  color: white;
+  border: none;
+  padding: 0.7rem 1.5rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.toggle-password-btn:hover {
+  background: #4a5a68;
+  transform: translateY(-1px);
+}
+
+.password-form {
+  background: #f8f9fa;
+  padding: 2rem;
+  border-radius: 12px;
+  border: 1px solid #e9ecef;
+}
+
+.password-form .form-group {
+  margin-bottom: 1.5rem;
+}
+
+.password-form .form-group:last-of-type {
+  margin-bottom: 2rem;
+}
+
+.password-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+  padding-top: 1rem;
+  border-top: 1px solid #dee2e6;
+}
+
 /* Responsive Design */
 @media (max-width: 768px) {
   .profile-edit-container {
@@ -174,6 +235,29 @@
   
   .cancel-btn,
   .save-btn {
+    width: 100%;
+  }
+  
+  .section-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+  
+  .toggle-password-btn {
+    align-self: center;
+  }
+  
+  .password-form {
+    padding: 1.5rem;
+  }
+  
+  .password-actions {
+    flex-direction: column-reverse;
+  }
+  
+  .password-actions .cancel-btn,
+  .password-actions .save-btn {
     width: 100%;
   }
 }

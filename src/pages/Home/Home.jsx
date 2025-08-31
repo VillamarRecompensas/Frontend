@@ -74,7 +74,7 @@ const Home = () => {
             
             {user && (
               <div className="user-welcome">
-                <p className="user-greeting">¡Hola, {user.email}!</p>
+                <p className="user-greeting">¡Hola, {user.firstName && user.lastName ? `${user.firstName} ${user.lastName}` : user.firstName || 'Usuario'}!</p>
                 <p className="user-message">Bienvenido de vuelta</p>
               </div>
             )}

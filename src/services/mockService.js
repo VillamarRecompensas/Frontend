@@ -11,7 +11,7 @@ export const mockAuthService = {
             lastName: 'Raymundo',
             email: credentials.email,
             phone: '+1234567890',
-            points: 30000
+            points: 550
           }
         })
       }, 1000)
@@ -42,7 +42,7 @@ export const mockAuthService = {
         resolve({
           id: 1,
           ...profileData,
-          points: 30000
+          points: 550
         })
       }, 1000)
     })

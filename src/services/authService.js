@@ -1,38 +1,95 @@
 import api from './api';
 
 // Mock service for testing - remove when API is ready
-const mockMode = false; // Change to false when API is working
+const mockMode = true; // Change to false when API is working
+
+// Utility functions for multi-user storage
+const getUsersDatabase = () => {
+  const users = localStorage.getItem('usersDatabase');
+  return users ? JSON.parse(users) : {};
+};
+
+const saveUserToDatabase = (email, userData) => {
+  const usersDB = getUsersDatabase();
+  usersDB[email] = userData;
+  localStorage.setItem('usersDatabase', JSON.stringify(usersDB));
+};
+
+const getUserFromDatabase = (email) => {
+  const usersDB = getUsersDatabase();
+  return usersDB[email] || null;
+};
+
+// Initialize demo user if database is empty
+const initializeDemoUser = () => {
+  const usersDB = getUsersDatabase();
+  const demoEmail = 'demo@villamar.com';
+  
+  if (!usersDB[demoEmail]) {
+    const demoUser = {
+      id: 1,
+      firstName: 'Usuario',
+      lastName: 'Demo', 
+      email: demoEmail,
+      phone: '+1234567890',
+      address: '',
+      city: '',
+      country: '',
+      birthDate: '',
+      points: 550
+    };
+    saveUserToDatabase(demoEmail, demoUser);
+  }
+};
+
+// Initialize demo user on service load
+initializeDemoUser();
 
 const mockAuthService = {
   async login(credentials) {
-    return new Promise((resolve) => {
+    return new Promise((resolve, reject) => {
       setTimeout(() => {
-        const user = {
-          id: 1,
-          firstName: 'Bryan Hernandez',
-          lastName: 'Raymundo', 
-          email: credentials.email,
-          phone: '+1234567890',
-          points: 30000
-        };
-        localStorage.setItem('authToken', 'mock-jwt-token');
-        localStorage.setItem('user', JSON.stringify(user));
-        resolve({ token: 'mock-jwt-token', user });
+        // Check if user exists in database
+        let user = getUserFromDatabase(credentials.email);
+        
+        if (user) {
+          // User exists, load their data
+          localStorage.setItem('authToken', 'mock-jwt-token');
+          localStorage.setItem('user', JSON.stringify(user));
+          resolve({ token: 'mock-jwt-token', user });
+        } else {
+          // User doesn't exist, reject login
+          reject(new Error('Usuario no encontrado. Por favor, regístrate primero.'));
+        }
       }, 1000);
     });
   },
 
   async register(userData) {
-    return new Promise((resolve) => {
+    return new Promise((resolve, reject) => {
       setTimeout(() => {
+        // Check if user already exists
+        if (getUserFromDatabase(userData.email)) {
+          reject(new Error('Este email ya está registrado'));
+          return;
+        }
+        
         const user = {
-          id: 1,
+          id: Date.now(), // Generate unique ID based on timestamp
           firstName: userData.firstName,
           lastName: userData.lastName,
           email: userData.email,
           phone: userData.phone || '',
-          points: 0
+          address: '',
+          city: '',
+          country: '',
+          birthDate: '',
+          points: 550
         };
+        
+        // Save user to database
+        saveUserToDatabase(userData.email, user);
+        
         localStorage.setItem('authToken', 'mock-jwt-token');
         localStorage.setItem('user', JSON.stringify(user));
         resolve({ token: 'mock-jwt-token', user });
@@ -130,10 +187,15 @@ export const authService = {
 
   async logout() {
     try {
-      await api.post('/auth/logout');
+      // Solo intentar logout en el servidor si no estamos en modo mock
+      if (!mockMode) {
+        await api.post('/auth/logout');
+      }
     } catch (error) {
-      console.error('Error al cerrar sesión:', error);
+      // En caso de error (como endpoint no encontrado), solo log pero continuar
+      console.warn('Error al hacer logout en el servidor:', error.message);
     } finally {
+      // Siempre limpiar localStorage
       localStorage.removeItem('authToken');
       localStorage.removeItem('user');
     }
@@ -165,11 +227,16 @@ export const authService = {
     if (mockMode) {
       return new Promise((resolve) => {
         setTimeout(() => {
+          const currentUser = this.getCurrentUser();
           const updatedUser = { 
-            id: 1, 
-            ...profileData, 
-            points: 30000 
+            ...currentUser, 
+            ...profileData
           };
+          
+          // Update in users database
+          saveUserToDatabase(updatedUser.email, updatedUser);
+          
+          // Update current session
           localStorage.setItem('user', JSON.stringify(updatedUser));
           resolve(updatedUser);
         }, 1000);
@@ -193,6 +260,27 @@ export const authService = {
     }
   },
 
+  async changePassword(passwordData) {
+    if (mockMode) {
+      return new Promise((resolve, reject) => {
+        setTimeout(() => {
+          if (passwordData.currentPassword === 'wrongpassword') {
+            reject(new Error('Contraseña actual incorrecta'));
+          } else {
+            resolve({ message: 'Contraseña actualizada exitosamente' });
+          }
+        }, 1000);
+      });
+    }
+    
+    try {
+      const response = await api.put('/auth/change-password', passwordData);
+      return response.data;
+    } catch (error) {
+      throw new Error(error.response?.data?.message || 'Error al cambiar contraseña');
+    }
+  },
+
   async getProfile() {
     if (mockMode) {
       return this.getCurrentUser();
@@ -213,7 +301,7 @@ export const authService = {
 
   async getUserPoints() {
     if (mockMode) {
-      return { points: 30000 };
+      return { points: 550 };
     }
     
     try {

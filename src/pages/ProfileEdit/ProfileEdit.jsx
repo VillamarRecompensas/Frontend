@@ -7,7 +7,7 @@ import ErrorMessage from '../../components/common/ErrorMessage/ErrorMessage'
 import './ProfileEdit.css'
 
 const ProfileEdit = () => {
-  const { user } = useAuth()
+  const { user, updateUser } = useAuth()
   const navigate = useNavigate()
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState('')
@@ -23,6 +23,14 @@ const ProfileEdit = () => {
     country: '',
     birthDate: ''
   })
+
+  const [passwordData, setPasswordData] = useState({
+    currentPassword: '',
+    newPassword: '',
+    confirmPassword: ''
+  })
+
+  const [showPasswordSection, setShowPasswordSection] = useState(false)
 
   useEffect(() => {
     if (user) {
@@ -49,6 +57,16 @@ const ProfileEdit = () => {
     setSuccess('')
   }
 
+  const handlePasswordChange = (e) => {
+    const { name, value } = e.target
+    setPasswordData(prev => ({
+      ...prev,
+      [name]: value
+    }))
+    setError('')
+    setSuccess('')
+  }
+
   const handleSubmit = async (e) => {
     e.preventDefault()
     setIsLoading(true)
@@ -57,10 +75,48 @@ const ProfileEdit = () => {
 
     try {
       const updatedUser = await authService.updateProfile(formData)
+      updateUser(updatedUser)
       setSuccess('Perfil actualizado exitosamente')
       setTimeout(() => {
         navigate('/dashboard')
       }, 2000)
+    } catch (error) {
+      setError(error.message)
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
+  const handlePasswordSubmit = async (e) => {
+    e.preventDefault()
+    setIsLoading(true)
+    setError('')
+    setSuccess('')
+
+    if (passwordData.newPassword !== passwordData.confirmPassword) {
+      setError('Las contraseñas nuevas no coinciden')
+      setIsLoading(false)
+      return
+    }
+
+    if (passwordData.newPassword.length < 6) {
+      setError('La nueva contraseña debe tener al menos 6 caracteres')
+      setIsLoading(false)
+      return
+    }
+
+    try {
+      await authService.changePassword({
+        currentPassword: passwordData.currentPassword,
+        newPassword: passwordData.newPassword
+      })
+      setSuccess('Contraseña actualizada exitosamente')
+      setPasswordData({
+        currentPassword: '',
+        newPassword: '',
+        confirmPassword: ''
+      })
+      setShowPasswordSection(false)
     } catch (error) {
       setError(error.message)
     } finally {
@@ -203,6 +259,89 @@ const ProfileEdit = () => {
               </button>
             </div>
           </form>
+
+          <div className="password-section">
+            <div className="section-header">
+              <h3>Cambiar Contraseña</h3>
+              <button 
+                type="button" 
+                onClick={() => setShowPasswordSection(!showPasswordSection)}
+                className="toggle-password-btn"
+              >
+                {showPasswordSection ? 'Ocultar' : 'Cambiar Contraseña'}
+              </button>
+            </div>
+
+            {showPasswordSection && (
+              <form onSubmit={handlePasswordSubmit} className="password-form">
+                <div className="form-group">
+                  <label htmlFor="currentPassword">Contraseña Actual</label>
+                  <input
+                    type="password"
+                    id="currentPassword"
+                    name="currentPassword"
+                    value={passwordData.currentPassword}
+                    onChange={handlePasswordChange}
+                    placeholder="Ingresa tu contraseña actual"
+                    required
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label htmlFor="newPassword">Nueva Contraseña</label>
+                  <input
+                    type="password"
+                    id="newPassword"
+                    name="newPassword"
+                    value={passwordData.newPassword}
+                    onChange={handlePasswordChange}
+                    placeholder="Ingresa tu nueva contraseña"
+                    minLength="6"
+                    required
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label htmlFor="confirmPassword">Confirmar Nueva Contraseña</label>
+                  <input
+                    type="password"
+                    id="confirmPassword"
+                    name="confirmPassword"
+                    value={passwordData.confirmPassword}
+                    onChange={handlePasswordChange}
+                    placeholder="Confirma tu nueva contraseña"
+                    minLength="6"
+                    required
+                  />
+                </div>
+
+                <div className="password-actions">
+                  <button 
+                    type="button" 
+                    onClick={() => {
+                      setShowPasswordSection(false)
+                      setPasswordData({
+                        currentPassword: '',
+                        newPassword: '',
+                        confirmPassword: ''
+                      })
+                    }}
+                    className="cancel-btn"
+                    disabled={isLoading}
+                  >
+                    Cancelar
+                  </button>
+                  <button 
+                    type="submit" 
+                    className="save-btn"
+                    disabled={isLoading}
+                  >
+                    {isLoading ? <Loading /> : 'Actualizar Contraseña'}
+                  </button>
+                </div>
+              </form>
+            )}
+          </div>
         </div>
       </div>
     </div>
